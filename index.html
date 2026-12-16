@@ -251,10 +251,10 @@ html.embedded #s-home .sub{margin-bottom:8px}
 #peek .tcard{width:min(100%,360px)}
 @media (hover:none) and (prefers-reduced-motion:no-preference){
 @keyframes nudge{0%,100%{transform:translateX(-50%) translateX(var(--x)) translateY(var(--y)) rotate(var(--r))}45%{transform:translateX(-50%) translateX(var(--x)) translateY(calc(var(--y) - 18px)) rotate(var(--r))}}
-.fc.f1{animation:fanOut .7s cubic-bezier(.25,.9,.35,1.15) .05s backwards,nudge .5s ease-in-out 1.0s}
-.fc.f2{animation:fanOut .7s cubic-bezier(.25,.9,.35,1.15) .1s backwards,nudge .5s ease-in-out 1.15s}
-.fc.f3{animation:fanOut .7s cubic-bezier(.25,.9,.35,1.15) .15s backwards,nudge .5s ease-in-out 1.3s}
-.fc.f4{animation:fanOut .7s cubic-bezier(.25,.9,.35,1.15) .2s backwards,nudge .5s ease-in-out 1.45s}
+.fc.f1{animation:nudge .5s ease-in-out .35s}
+.fc.f2{animation:nudge .5s ease-in-out .5s}
+.fc.f3{animation:nudge .5s ease-in-out .65s}
+.fc.f4{animation:nudge .5s ease-in-out .8s}
 }
 /* end-of-turn header (option A) */
 .eot{display:flex;align-items:center;justify-content:space-between;gap:14px;text-align:left;margin:18px 0 16px;padding:14px 16px;background:#FBF7EC;border-radius:16px}
@@ -265,6 +265,14 @@ html.embedded #s-home .sub{margin-bottom:8px}
 .eot .badge.neg{background:#E6231F}.eot .badge.zero{background:#9a9384}
 .eot .calc{margin:6px 0 0;font-size:14px;color:#6b6556}
 .zen-h{text-align:center;font-size:38px;text-transform:none;letter-spacing:0;margin:14px 0 22px;-webkit-text-stroke:1.5px currentColor;paint-order:stroke fill;text-shadow:-2.5px -1.2px 0 rgba(226,80,140,.85),2.5px 1.6px 0 rgba(48,178,148,.85)}
+.topback{display:flex;justify-content:flex-end;margin-bottom:-8px}
+.topback .back{margin-bottom:0}
+.eot .badge,.eot .badge.neg,.eot .badge.zero{background:#1D1D1B;border-radius:10px;width:82px;height:104px;min-width:0;padding:0;transform:rotate(5deg);box-shadow:0 6px 12px rgba(0,0,0,.35),inset 0 0 0 3px #1D1D1B,inset 0 0 0 5px #F3E6C4;flex-direction:column;font-size:50px;line-height:.9;color:#F3E6C4;text-shadow:-2px -1px 0 rgba(226,80,140,.85),2px 1.5px 0 rgba(48,178,148,.85)}
+.eot .badge::after{content:'PTS';font:800 11px Manrope,sans-serif;letter-spacing:.16em;color:#F3E6C4;text-shadow:none;font-style:normal;margin-top:6px}
+.eot{background:#2a2a27;box-shadow:inset 0 0 0 2px #F3E6C4;padding:16px 26px}
+.eot .rd{color:#b9ae92}
+.eot .tm{color:#F8CE04;text-shadow:2px 2px 0 rgba(0,0,0,.4)}
+.eot .calc{color:#cfc6ad}
 </style>
 <script>try{if(window.self!==window.top)document.documentElement.classList.add("embedded");}catch(e){document.documentElement.classList.add("embedded");}</script>
 </head>
@@ -345,13 +353,13 @@ html.embedded #s-home .sub{margin-bottom:8px}
 
 <!-- CLASSIC READY -->
 <section class="screen" id="s-cready">
+  <div class="topback"><button class="back" data-go="classic">← Back</button></div>
   <div class="center">
     <div class="kicker" id="cr-round">Round 1 of 3</div>
     <div class="who" id="cr-team">Team 1</div>
   </div>
   <div class="panel"><p class="label" style="text-align:center">Scoreboard</p><div class="score" id="cr-score"></div></div>
   <button class="big-btn" id="cr-go">Start turn</button>
-  <button class="link-btn" data-quit>Exit game</button>
 </section>
 
 <!-- CLASSIC PLAY -->
@@ -373,7 +381,7 @@ html.embedded #s-home .sub{margin-bottom:8px}
     <button class="a-block" id="cp-block"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3L2 20h20L12 3z"/><path d="M12 10v4M12 17h.01"/></svg>Oops!</button>
     <button class="a-ok" id="cp-ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Correct</button>
   </div>
-  <div class="mini"><span id="cp-tally">+0 this turn</span></div>
+  <div class="mini" style="display:none"><span id="cp-tally">+0 this turn</span></div>
   <div class="deck" aria-hidden="true"><i></i><i></i><i></i></div>
 </section>
 
@@ -406,6 +414,7 @@ html.embedded #s-home .sub{margin-bottom:8px}
 
 <!-- BLITZ DICE -->
 <section class="screen" id="s-bdice">
+  <div class="topback"><button class="back" data-go="blitz">← Back</button></div>
   <div class="center">
     <div class="who" id="bd-team">Team 1</div>
   </div>
@@ -413,7 +422,6 @@ html.embedded #s-home .sub{margin-bottom:8px}
   <p class="dnote" id="bd-note"></p>
   <button class="big-btn" id="bd-roll">Spin the wheel</button>
   <div class="panel" style="margin-top:16px"><p class="label" style="text-align:center">Scoreboard</p><div class="score" id="bd-score"></div></div>
-  <button class="link-btn" data-quit>Exit game</button>
 </section>
 
 <!-- BLITZ PLAY -->
