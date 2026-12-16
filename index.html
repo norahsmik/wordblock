@@ -298,6 +298,21 @@ html.embedded #s-home .sub{margin-bottom:8px}
 /* just deal: next button no wider than the card */
 #pr-next{width:min(100%,calc((100vh - 330px)*.736));margin-left:auto;margin-right:auto}
 /* end-of-turn: no round label, no total scoreboard (shown on next ready screen) */
+/* wheel page: narrow balanced column, compact scoreboard, result box, fade other slices */
+#s-bdice{max-width:380px;margin-left:auto;margin-right:auto}
+#s-bdice .panel.sb-up .label{padding:7px 0;font-size:12px}
+#s-bdice .panel.sb-up .score{padding:18px 10px 12px}
+#s-bdice .score .n{font-size:32px}
+#s-bdice .score .up{padding:10px 14px 8px}
+#s-bdice .dice-wrap{margin:26px 0 22px}
+#s-bdice .dnote:empty{display:none}
+#s-bdice .dnote:not(:empty){display:flex;flex-direction:column;align-items:center;gap:4px;background:rgba(243,230,196,.07);border-radius:14px;padding:12px 16px 14px;color:#F3E6C4;margin:0 0 14px}
+.dnote .k{font:800 11px Manrope,sans-serif;letter-spacing:.16em;color:#b9ae92;text-transform:uppercase}
+.dnote .v{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:800;font-size:40px;line-height:1;color:#F8CE04;text-transform:uppercase;text-shadow:-2px -1px 0 rgba(226,80,140,.85),2px 1.5px 0 rgba(48,178,148,.85)}
+.dnote .r{font-size:15px;color:#F3E6C4}
+.dnote .r b{color:#fff}
+#bd-wheelbox .slice{transition:opacity .4s}
+#bd-wheelbox.landed .slice:not(.win){opacity:.35}
 </style>
 <script>try{if(window.self!==window.top)document.documentElement.classList.add("embedded");}catch(e){document.documentElement.classList.add("embedded");}</script>
 </head>
@@ -1689,8 +1704,8 @@ $("bd-roll").onclick=function(){
       box.classList.remove("spinning"); void box.offsetWidth; box.classList.add("landed");
       $("slice"+n).classList.add("win");
       beep(880,0.2,0.15);
-      $("bd-note").innerHTML="You landed on <b>"+sliceName(B.slice)+"</b>. "+sliceRule(B.slice);
-      btn.textContent="Start 30-second turn"; btn.disabled=false;
+      $("bd-note").innerHTML='<span class="k">You landed on</span><span class="v">'+sliceName(B.slice)+'</span><span class="r">'+sliceRule(B.slice)+'</span>';
+      btn.textContent="Start the clock"; btn.disabled=false;
     },3500);
   } else {
     bStart();
