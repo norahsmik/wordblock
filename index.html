@@ -297,6 +297,7 @@ html.embedded #s-home .sub{margin-bottom:8px}
 .mhead.m-yellow{background:#F8CE04;color:#1D1D1B}
 /* just deal: next button no wider than the card */
 #pr-next{width:min(100%,calc((100vh - 330px)*.736));margin-left:auto;margin-right:auto}
+/* end-of-turn: no round label, no total scoreboard (shown on next ready screen) */
 </style>
 <script>try{if(window.self!==window.top)document.documentElement.classList.add("embedded");}catch(e){document.documentElement.classList.add("embedded");}</script>
 </head>
@@ -410,8 +411,7 @@ html.embedded #s-home .sub{margin-bottom:8px}
   <div class="topx"><button class="x" data-quit aria-label="Exit game">×</button></div>
   <div class="eot"><div class="eot-l"><div class="rd" id="cs-rd">Round 1 of 3</div><div class="tm" id="cs-team">Team 1</div></div><div class="badge" id="cs-pts">+0</div></div>
   <div class="panel"><p class="label lg">Cards played</p><p class="hint">Tap a word to see its card</p><div id="cs-list"></div></div>
-  <div class="panel"><p class="label" style="text-align:center">Total scoreboard</p><div class="score" id="cs-score"></div></div>
-  <button class="big-btn" id="cs-next">Next →</button>
+  <button class="big-btn" id="cs-next">Next</button>
 </section>
 
 <!-- BLITZ SETUP -->
@@ -458,8 +458,7 @@ html.embedded #s-home .sub{margin-bottom:8px}
   <div class="topx"><button class="x" data-quit aria-label="Exit game">×</button></div>
   <div class="eot"><div class="eot-l"><div class="rd" id="bs-rd">Round 1</div><div class="tm" id="bs-team">Team 1</div><div class="calc" id="bs-calc"></div></div><div class="badge" id="bs-pts">+0</div></div>
   <div class="panel"><p class="label lg">Words</p><p class="hint">Tap a word to see its card</p><div id="bs-list"></div></div>
-  <div class="panel"><p class="label" style="text-align:center">Total scoreboard</p><div class="score" id="bs-score"></div></div>
-  <button class="big-btn" id="bs-next">Next →</button>
+  <button class="big-btn" id="bs-next">Next</button>
 </section>
 
 <!-- GAME OVER -->
@@ -1590,11 +1589,10 @@ function cEnd(){
     var ic=x.k==="ok"?IC_OK:x.k==="block"?IC_BLOCK:IC_SKIP;
     return '<div class="row tap" role="button" tabindex="0" data-w="'+esc(x.w)+'">'+ic+'<span class="w">'+esc(x.w)+'</span><span class="p '+cls(x.p)+'">'+(x.p===0?"0":signed(x.p))+'</span>'+CHEV+'</div>';
   }).join(""):'<div class="row" style="color:#9ca3af">No cards played</div>';
-  $("cs-score").innerHTML=scoreHTML(C.names,C.scores);
   // advance
   var lastTurn=(C.team===1&&C.round>=C.rounds);
-  if(lastTurn){ $("cs-next").textContent="See results →"; }
-  else { var nt=1-C.team; $("cs-next").textContent=C.names[nt]+"'s turn →"; }
+  if(lastTurn){ $("cs-next").textContent="See results!"; }
+  else { var nt=1-C.team; $("cs-next").textContent=C.names[nt]+", you're up!"; }
   show("csum");
 }
 $("cs-next").onclick=function(){
@@ -1732,10 +1730,9 @@ function bEnd(){
   $("bs-list").innerHTML=B.words.map(function(w,i){
     return '<div class="row tap" role="button" tabindex="0" data-w="'+esc(w)+'">'+(B.hit[i]?IC_OK:IC_SKIP)+'<span class="w">'+esc(w)+'</span><span class="p '+(B.hit[i]?"pos":"zero")+'">'+(B.hit[i]?"+1":"0")+'</span>'+CHEV+'</div>';
   }).join("");
-  $("bs-score").innerHTML=scoreHTML(B.names,B.scores);
   var roundDone=(B.team===1);
   var over=roundDone&&(B.scores[0]>=B.target||B.scores[1]>=B.target);
-  $("bs-next").textContent=over?"See results →":(B.names[1-B.team]+"'s turn →");
+  $("bs-next").textContent=over?"See results!":(B.names[1-B.team]+", you're up!");
   show("bsum");
 }
 $("bs-next").onclick=function(){
