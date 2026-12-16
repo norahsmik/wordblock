@@ -273,6 +273,10 @@ html.embedded #s-home .sub{margin-bottom:8px}
 .eot .rd{color:#b9ae92}
 .eot .tm{color:#F8CE04;text-shadow:2px 2px 0 rgba(0,0,0,.4)}
 .eot .calc{color:#cfc6ad}
+.eot{position:relative;overflow:hidden}
+.eot .rd{position:relative;z-index:0;color:#fff}
+.eot .rd::before{content:'';position:absolute;z-index:-1;left:-100vw;right:-100vw;top:-6px;bottom:-5px;background:#039BD6;opacity:.75}
+.eot .tm{margin-top:12px}
 </style>
 <script>try{if(window.self!==window.top)document.documentElement.classList.add("embedded");}catch(e){document.documentElement.classList.add("embedded");}</script>
 </head>
