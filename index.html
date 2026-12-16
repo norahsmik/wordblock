@@ -323,7 +323,14 @@ html.embedded #s-home .sub{margin-bottom:8px}
 #peek .pk-wrap .x{top:-44px;right:-6px}
 /* home icon hidden for now (2026-12-16) */
 .logo-icon{display:none!important}
-</style>
+/* spacing pass (2026-12-16): less top-heavy layouts */
+#s-csum .topx,#s-bsum .topx{margin-bottom:26px}
+#s-csum .topx+.eot,#s-bsum .topx+.eot{margin-top:0}
+#s-csum,#s-bsum{padding-top:2vh}
+#s-cready .panel.sb-up{margin-top:9vh}
+#s-cready .big-btn{margin-top:22px}
+html:not(.embedded) #s-home.on{min-height:calc(100svh - 46px);display:flex;flex-direction:column;justify-content:center;padding-bottom:4vh;box-sizing:border-box}
+#s-bplay .bar{margin-top:5vh}#s-bplay .blitz-head{margin-bottom:16px}#s-bplay .blitz-w{margin-bottom:14px;padding:20px 16px}#s-csum .eot,#s-bsum .eot{background:rgba(243,230,196,.07);box-shadow:none}</style>
 <script>try{if(window.self!==window.top)document.documentElement.classList.add("embedded");}catch(e){document.documentElement.classList.add("embedded");}</script>
 </head>
 <body>
